@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Limestone — Kirjatüübi valikud</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Exo+2:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #bb2324;
+        --dark: #323231;
+        --mid: #6b6b6a;
+        --light: #dbdbdb;
+        --white: #ffffff;
+        --bg: #ebebeb;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--dark);
+        padding: 48px 32px 64px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+      .header-eyebrow {
+        font-family: "Roboto", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .header-title {
+        font-family: "Roboto", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .header-sub {
+        font-family: "Roboto", sans-serif;
+        font-size: 13px;
+        color: var(--mid);
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+        gap: 28px;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--white);
+        overflow: hidden;
+        border: 1.5px solid #d0cfcf;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      /* NAV */
+      .nav {
+        background: var(--dark);
+        padding: 13px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .nav-logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .nav-link.active {
+        color: var(--white);
+      }
+
+      .nav-contact {
+        background: var(--accent);
+        color: var(--white);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 14px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(160deg, #2e2d2c 0%, #3e3d3c 100%);
+        padding: 30px 24px 26px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid var(--accent);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        width: 180px;
+        height: 180px;
+        border: 30px solid rgba(187, 35, 36, 0.08);
+        border-radius: 50%;
+      }
+
+      .hero-tag {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .hero h2 {
+        color: var(--white);
+        font-size: 24px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        max-width: 340px;
+      }
+
+      .hero p {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 12.5px;
+        line-height: 1.65;
+        max-width: 320px;
+        margin-bottom: 20px;
+      }
+
+      .hero-btn {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--white);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 9px 20px;
+      }
+
+      /* CONTENT */
+      .content {
+        padding: 18px 24px 16px;
+        background: #fafafa;
+        border-top: 1px solid var(--light);
+      }
+
+      .content-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 5px;
+      }
+
+      .content h3 {
+        color: var(--dark);
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        line-height: 1.35;
+      }
+
+      .content p {
+        color: var(--mid);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      /* FOOTER */
+      .card-footer {
+        padding: 11px 24px;
+        background: var(--dark);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .badge {
+        font-family: "Roboto", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--white);
+        background: var(--accent);
+        padding: 3px 10px;
+      }
+
+      .font-name {
+        font-family: "Roboto", sans-serif;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .font-note {
+        font-family: "Roboto", sans-serif;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.35);
+        font-style: italic;
+      }
+
+      /* FONT FAMILIES */
+      .f-roboto .nav-logo,
+      .f-roboto .nav-link,
+      .f-roboto .nav-contact,
+      .f-roboto .hero-tag,
+      .f-roboto .hero h2,
+      .f-roboto .hero p,
+      .f-roboto .hero-btn,
+      .f-roboto .content-label,
+      .f-roboto .content h3,
+      .f-roboto .content p {
+        font-family: "Roboto", sans-serif;
+      }
+
+      .f-exo2 .nav-logo,
+      .f-exo2 .nav-link,
+      .f-exo2 .nav-contact,
+      .f-exo2 .hero-tag,
+      .f-exo2 .hero h2,
+      .f-exo2 .hero p,
+      .f-exo2 .hero-btn,
+      .f-exo2 .content-label,
+      .f-exo2 .content h3,
+      .f-exo2 .content p {
+        font-family: "Exo 2", sans-serif;
+      }
+
+      .f-lexend .nav-logo,
+      .f-lexend .nav-link,
+      .f-lexend .nav-contact,
+      .f-lexend .hero-tag,
+      .f-lexend .hero h2,
+      .f-lexend .hero p,
+      .f-lexend .hero-btn,
+      .f-lexend .content-label,
+      .f-lexend .content h3,
+      .f-lexend .content p {
+        font-family: "Lexend", sans-serif;
+      }
+
+      .f-outfit .nav-logo,
+      .f-outfit .nav-link,
+      .f-outfit .nav-contact,
+      .f-outfit .hero-tag,
+      .f-outfit .hero h2,
+      .f-outfit .hero p,
+      .f-outfit .hero-btn,
+      .f-outfit .content-label,
+      .f-outfit .content h3,
+      .f-outfit .content p {
+        font-family: "Outfit", sans-serif;
+      }
+
+      .f-barlow .nav-logo,
+      .f-barlow .nav-link,
+      .f-barlow .nav-contact,
+      .f-barlow .hero-tag,
+      .f-barlow .hero h2,
+      .f-barlow .hero p,
+      .f-barlow .hero-btn,
+      .f-barlow .content-label,
+      .f-barlow .content h3,
+      .f-barlow .content p {
+        font-family: "Barlow", sans-serif;
+      }
+
+      .f-nunito .nav-logo,
+      .f-nunito .nav-link,
+      .f-nunito .nav-contact,
+      .f-nunito .hero-tag,
+      .f-nunito .hero h2,
+      .f-nunito .hero p,
+      .f-nunito .hero-btn,
+      .f-nunito .content-label,
+      .f-nunito .content h3,
+      .f-nunito .content p {
+        font-family: "Nunito Sans", sans-serif;
+      }
+
+      /* Barlow specific — goes a bit bigger/bolder naturally */
+      .f-barlow .hero h2 {
+        font-size: 26px;
+        font-weight: 700;
+      }
+      .f-barlow .nav-logo {
+        letter-spacing: 0.08em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-eyebrow">Limestone Factories of Estonia</div>
+      <div class="header-title">Kirjatüübi valikud</div>
+      <div class="header-sub">
+        Kõik variandid kasutavad teie tegelikke brändi värve. Valige variant,
+        mis sobib kõige paremini teie ettevõtte kuvandiga.
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- A: ROBOTO -->
+      <div class="card f-roboto">
+        <div class="nav">
+          <div class="nav-logo">Lime<span>stone</span></div>
+          <div class="nav-links">
+            <span class="nav-link active">Teenused</span>
+            <span class="nav-link">Karjäärid</span>
+            <span class="nav-link">Uudised</span>
+            <span class="nav-contact">Kontakt</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-tag">Alates 1959</div>
+          <h2>Eesti suurim paekivi tootja</h2>
+          <p>
+            Toodame kuni 30% kohalikust turust. Kaasaegsed tehnoloogiad,
+            usaldusväärne partner.
+          </p>
+          <div class="hero-btn">Võtke ühendust</div>
+        </div>
+        <div class="content">
+          <div class="content-label">Rasketehnika rent</div>
+          <h3>Professionaalne tehnika teie ehitusplatsile</h3>
+          <p>
+            Pakume laia valikut rasketehnikat koos operaatoritega. Kiire
+            reageerimine, paindlikud tingimused.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Variant A</span>
+          <span class="font-name">Roboto</span>
+          <span class="font-note">Praegune font</span>
+        </div>
+      </div>
+
+      <!-- B: EXO 2 -->
+      <div class="card f-exo2">
+        <div class="nav">
+          <div class="nav-logo">Lime<span>stone</span></div>
+          <div class="nav-links">
+            <span class="nav-link active">Teenused</span>
+            <span class="nav-link">Karjäärid</span>
+            <span class="nav-link">Uudised</span>
+            <span class="nav-contact">Kontakt</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-tag">Alates 1959</div>
+          <h2>Eesti suurim paekivi tootja</h2>
+          <p>
+            Toodame kuni 30% kohalikust turust. Kaasaegsed tehnoloogiad,
+            usaldusväärne partner.
+          </p>
+          <div class="hero-btn">Võtke ühendust</div>
+        </div>
+        <div class="content">
+          <div class="content-label">Rasketehnika rent</div>
+          <h3>Professionaalne tehnika teie ehitusplatsile</h3>
+          <p>
+            Pakume laia valikut rasketehnikat koos operaatoritega. Kiire
+            reageerimine, paindlikud tingimused.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Variant B</span>
+          <span class="font-name">Exo 2</span>
+          <span class="font-note">Kasutusel Merko saidil</span>
+        </div>
+      </div>
+
+      <!-- C: LEXEND -->
+      <div class="card f-lexend">
+        <div class="nav">
+          <div class="nav-logo">Lime<span>stone</span></div>
+          <div class="nav-links">
+            <span class="nav-link active">Teenused</span>
+            <span class="nav-link">Karjäärid</span>
+            <span class="nav-link">Uudised</span>
+            <span class="nav-contact">Kontakt</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-tag">Alates 1959</div>
+          <h2>Eesti suurim paekivi tootja</h2>
+          <p>
+            Toodame kuni 30% kohalikust turust. Kaasaegsed tehnoloogiad,
+            usaldusväärne partner.
+          </p>
+          <div class="hero-btn">Võtke ühendust</div>
+        </div>
+        <div class="content">
+          <div class="content-label">Rasketehnika rent</div>
+          <h3>Professionaalne tehnika teie ehitusplatsile</h3>
+          <p>
+            Pakume laia valikut rasketehnikat koos operaatoritega. Kiire
+            reageerimine, paindlikud tingimused.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Variant C</span>
+          <span class="font-name">Lexend</span>
+          <span class="font-note">Kasutusel Heidelberg saidil</span>
+        </div>
+      </div>
+
+      <!-- D: OUTFIT -->
+      <div class="card f-outfit">
+        <div class="nav">
+          <div class="nav-logo">Lime<span>stone</span></div>
+          <div class="nav-links">
+            <span class="nav-link active">Teenused</span>
+            <span class="nav-link">Karjäärid</span>
+            <span class="nav-link">Uudised</span>
+            <span class="nav-contact">Kontakt</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-tag">Alates 1959</div>
+          <h2>Eesti suurim paekivi tootja</h2>
+          <p>
+            Toodame kuni 30% kohalikust turust. Kaasaegsed tehnoloogiad,
+            usaldusväärne partner.
+          </p>
+          <div class="hero-btn">Võtke ühendust</div>
+        </div>
+        <div class="content">
+          <div class="content-label">Rasketehnika rent</div>
+          <h3>Professionaalne tehnika teie ehitusplatsile</h3>
+          <p>
+            Pakume laia valikut rasketehnikat koos operaatoritega. Kiire
+            reageerimine, paindlikud tingimused.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Variant D</span>
+          <span class="font-name">Outfit</span>
+          <span class="font-note">Kaasaegne, geomeetriline</span>
+        </div>
+      </div>
+
+      <!-- E: BARLOW -->
+      <div class="card f-barlow">
+        <div class="nav">
+          <div class="nav-logo">Lime<span>stone</span></div>
+          <div class="nav-links">
+            <span class="nav-link active">Teenused</span>
+            <span class="nav-link">Karjäärid</span>
+            <span class="nav-link">Uudised</span>
+            <span class="nav-contact">Kontakt</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-tag">Alates 1959</div>
+          <h2>Eesti suurim paekivi tootja</h2>
+          <p>
+            Toodame kuni 30% kohalikust turust. Kaasaegsed tehnoloogiad,
+            usaldusväärne partner.
+          </p>
+          <div class="hero-btn">Võtke ühendust</div>
+        </div>
+        <div class="content">
+          <div class="content-label">Rasketehnika rent</div>
+          <h3>Professionaalne tehnika teie ehitusplatsile</h3>
+          <p>
+            Pakume laia valikut rasketehnikat koos operaatoritega. Kiire
+            reageerimine, paindlikud tingimused.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Variant E</span>
+          <span class="font-name">Barlow</span>
+          <span class="font-note">Tööstuslik, tugev</span>
+        </div>
+      </div>
+
+      <!-- F: NUNITO SANS -->
+      <div class="card f-nunito">
+        <div class="nav">
+          <div class="nav-logo">Lime<span>stone</span></div>
+          <div class="nav-links">
+            <span class="nav-link active">Teenused</span>
+            <span class="nav-link">Karjäärid</span>
+            <span class="nav-link">Uudised</span>
+            <span class="nav-contact">Kontakt</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="hero-tag">Alates 1959</div>
+          <h2>Eesti suurim paekivi tootja</h2>
+          <p>
+            Toodame kuni 30% kohalikust turust. Kaasaegsed tehnoloogiad,
+            usaldusväärne partner.
+          </p>
+          <div class="hero-btn">Võtke ühendust</div>
+        </div>
+        <div class="content">
+          <div class="content-label">Rasketehnika rent</div>
+          <h3>Professionaalne tehnika teie ehitusplatsile</h3>
+          <p>
+            Pakume laia valikut rasketehnikat koos operaatoritega. Kiire
+            reageerimine, paindlikud tingimused.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Variant F</span>
+          <span class="font-name">Nunito Sans</span>
+          <span class="font-note">Soe, loetav, professionaalne</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
